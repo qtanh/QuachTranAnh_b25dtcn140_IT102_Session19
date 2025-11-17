@@ -18,14 +18,32 @@ void even(int arr[],int n){
 	}
 }
 void prime(int arr[],int n){
-	for(int i=0;i<n;i++){
-		for(int j =2;j<n;j++){
-			if(arr[i]%j==0){
-				printf("Prime numbers: %d\t",arr[i]);
-			}
-		}
-	}
+	int found = 0;
+    printf("Prime numbers:\n ");
+    for(int i = 0; i < n; i++){
+        int num = arr[i];
+        int is_prime = 1; 
+        if (num <= 1) {
+            is_prime = 0;
+        } else {
+            for (int j = 2; j * j <= num; j++) {
+                if (num % j == 0) {
+                    is_prime = 0; 
+                    break;
+                }
+            }
+        }
+        if (is_prime) {
+            printf("%d\t", num);
+            found = 1;
+        }
+    }
+    if (found == 0) {
+        printf("Not found.");
+    }
+    printf("\n");
 }
+
 void reverse(int arr[],int n){
 	int left = 0;
 	int right = n-1;
@@ -83,7 +101,7 @@ int main(){
 		printf("4.Reverse array\n");
 		printf("5.Sort array\n");
 		printf("6.Search element\n");
-		printf("7.Exit");
+		printf("7.Exit\n");
 		printf("Your choice: ");
 		scanf("%d",&choice);
 		switch(choice){
